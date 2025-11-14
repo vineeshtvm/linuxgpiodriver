@@ -1,0 +1,18 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "raspberrypi,4-model-b", "raspberrypi,5-model-b";
+
+    fragment@0 {
+        target = <&gpio>;
+        __overlay__ {
+            simple_gpio17: simple_gpio17 {
+                gpio-hog;
+                gpios = <17 0>; // GPIO17, active high
+                output-low;
+                line-name = "gpio17";
+            };
+        };
+    };
+};
